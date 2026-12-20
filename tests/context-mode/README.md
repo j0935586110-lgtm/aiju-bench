@@ -19,3 +19,14 @@ Node 18 直接掛：`SyntaxError: node:util does not provide styleText`，需要
 
 ## 結論
 宣稱屬實。代價：search 回覆仍含雜訊連結；舊環境裝不起來。
+
+## 補測 2026-12-20 傍晚：走通 + 真使用
+
+機器盤點（10 台）：gcp-rescue/mac-m1 Node 26、j-ux350f Node 22、j-baa0/j-e3/j3060 系統 Node 18、j-nas/oracle-rescue 無 Node。
+j-baa0 其實有 nvm 裝好的 Node v26.14.0，只是 PATH 沒載入。載入後走通。
+更正：engines 要求 Node >=24.15，不是 20+。j-ux350f 的 Node 22 也不夠。
+
+j-baa0 實測：Trending 613,070 B，ctx_stats 599.2 KB → 4.7 KB，99.2%，約省 152K tokens。
+真使用：全域安裝後 setup 進 Codex（doctor PASS），Codex 真的用 ctx_index+ctx_search 回答 orca 本週 +19,157 星，總耗 20,085 tokens，多次 search 才找到。
+安全發現：ctx_execute 不是隔離沙箱，能讀檔案系統、能 curl 外網。給 agent 用等於給 shell 權限，別當沙箱信任。
+品質發現：raw HTML 搜尋回覆含大量 SVG 雜訊。
