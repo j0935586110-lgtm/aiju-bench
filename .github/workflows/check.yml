@@ -1,0 +1,17 @@
+name: check-submission
+on: [pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 檢查投稿格式
+        run: |
+          fail=0
+          for f in $(git diff --name-only origin/${{ github.base_ref }}...HEAD | grep -E '^(tests|pitfalls|community)/.*\.md$' || true); do
+            echo "check $f"
+            grep -qiE '環境|environment' "$f" || { echo "::error::$f 缺環境"; fail=1; }
+            grep -qiE '[0-9]' "$f" || { echo "::error::$f 缺數據"; fail=1; }
+            grep -qiE 'token|password|密碼' "$f" && echo "::warning::$f 提到敏感字眼，請確認沒放真憑證"
+          done
+          exit $fail
