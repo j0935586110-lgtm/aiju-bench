@@ -30,3 +30,6 @@ j-baa0 實測：Trending 613,070 B，ctx_stats 599.2 KB → 4.7 KB，99.2%，約
 真使用：全域安裝後 setup 進 Codex（doctor PASS），Codex 真的用 ctx_index+ctx_search 回答 orca 本週 +19,157 星，總耗 20,085 tokens，多次 search 才找到。
 安全發現：ctx_execute 不是隔離沙箱，能讀檔案系統、能 curl 外網。給 agent 用等於給 shell 權限，別當沙箱信任。
 品質發現：raw HTML 搜尋回覆含大量 SVG 雜訊。
+
+## 結案 2026-12-20
+深入研究完成（授權 ELv2 非開源、單人維護、1.x CVE、宣稱出處）。記錄留存，資源釋放：Codex 設定還原、全域安裝卸除、~/.context-mode 明文紀錄刪除、測試目錄刪除。復刻方法見上。
