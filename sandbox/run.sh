@@ -1,5 +1,5 @@
 #!/bin/bash
-# AI聚沙盒實測：j-ux350f 專用。每個專案一個容器，跑完銷毀。
+# AI聚沙盒實測：sandbox 專用。每個專案一個容器，跑完銷毀。
 # 用法: ./run.sh <name> <image> <command...>   網路預設關閉
 #       NET=1 ./run.sh ...  開網路（先驗證來源才用）
 set -euo pipefail
