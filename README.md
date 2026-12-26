@@ -12,7 +12,7 @@
 | [MoneyPrinterTurbo](tests/moneyprinterturbo/) | 2026-12-21 | 免費自動剪片走通，首輸出全黑要驗畫面 | build 163s、~40s/片、RAM ~932MiB、成本 0 |
 | [Headroom](tests/headroom/) | 2026-12-26 | 95% 只在重複 log；JSON 壓一半帳單貴 71% | log 壓 98.5%、真帳單省 87%；JSON 壓 55.1%、帳單 +71% |
 | [deep-research 優化版](tests/deep-research/) | 2026-12-26 | 贏在證據可稽核，不是保證省錢 | 欄位段省 99.2%；三題 A/B GitHub 型省 23–32%、文件型貴 53%、完成率 97.7% vs 100% |
-| [low-cost-task-runner](https://github.com/j0935586110-lgtm/aiju-low-cost-task-runner) | 2026-12-24 | 腳本先算、模型只判斷，貼連結給 Muse 就能用 | A/B 省 98.0–99.8%；76 檔難任務省 96.6% |
+| [low-cost-task-runner](tests/low-cost-task-runner/) | 2026-12-24 | 腳本先算、模型只判斷，貼連結給 Muse 就能用 | A/B 省 98.0–99.8%；76 檔難任務省 96.6%，含漏判率/耗時/對外連線證據 |
 
 ## 實測標準
 
